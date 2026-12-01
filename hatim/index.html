@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ramazan Defteri · Grup hatmi daveti</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; padding: 32px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f2f2f7; color: #1c1c1e;
+    display: flex; justify-content: center;
+  }
+  main { max-width: 420px; width: 100%; }
+  .card { background: #fff; border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .muted { color: #6e6e73; font-size: 15px; line-height: 1.45; }
+  .group { font-size: 20px; font-weight: 600; margin: 16px 0 0; word-break: break-word; }
+  .code-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .code { font: 600 28px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 3px; }
+  button {
+    font: inherit; font-size: 15px; border: 0; border-radius: 12px;
+    padding: 10px 16px; background: #e5e5ea; color: #007aff; cursor: pointer;
+  }
+  .store {
+    display: block; text-align: center; margin-top: 16px; padding: 14px;
+    border-radius: 14px; background: #d1d1d6; color: #3a3a3c; font-weight: 600;
+  }
+  .hidden { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #000; color: #f2f2f7; }
+    .card { background: #1c1c1e; }
+    .muted { color: #98989d; }
+    button { background: #2c2c2e; color: #0a84ff; }
+    .store { background: #3a3a3c; color: #d1d1d6; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>Ramazan Defteri</h1>
+    <div id="invite">
+      <p class="group" id="group"></p>
+      <p class="muted" id="lead">Grup hatmine davet edildin.</p>
+      <div class="muted">Davet kodu</div>
+      <div class="code-row">
+        <span class="code" id="code"></span>
+        <button type="button" id="copy">Kopyala</button>
+      </div>
+      <span class="store">Yakında App Store'da</span>
+      <p class="muted">Uygulamayı yükledikten sonra bu linke tekrar dokun ya da uygulamada Takip › Grup Hatmi › Kodla katıl'a kodu yaz.</p>
+      <p class="muted hidden" id="android">Android sürümü yakında.</p>
+    </div>
+    <p class="muted hidden" id="bad">Davet linki hatalı. Daveti gönderen kişiden kodu yeniden iste.</p>
+  </div>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var code = (params.get("g") || "").toUpperCase();
+    var name = (params.get("a") || "").slice(0, 60);
+    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
+      document.getElementById("invite").classList.add("hidden");
+      document.getElementById("bad").classList.remove("hidden");
+      return;
+    }
+    document.getElementById("code").textContent = code;
+    if (name) {
+      document.getElementById("group").textContent = "“" + name + "”";
+      document.getElementById("lead").textContent = "grup hatmine davet edildin.";
+    }
+    var ua = navigator.userAgent;
+    if (/Android/i.test(ua) || !/iPhone|iPad|iPod/i.test(ua)) {
+      document.getElementById("android").classList.remove("hidden");
+    }
+    var btn = document.getElementById("copy");
+    btn.addEventListener("click", function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(code).then(function () { btn.textContent = "Kopyalandı"; });
+    });
+  })();
+</script>
+</body>
+</html>
