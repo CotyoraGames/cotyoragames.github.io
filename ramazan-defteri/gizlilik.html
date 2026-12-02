@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramazan Defteri — Gizlilik Politikası</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --accent: #0a7d5a; --line: #e5e5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --accent: #4cd3a0; --line: #2c2c2e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg);
+           font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 16px 48px; overflow-wrap: break-word; }
+    h1 { font-size: 1.6em; line-height: 1.25; margin: 0 0 4px; }
+    h2 { font-size: 1.15em; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    p, li { margin: 0 0 10px; }
+    ul { padding-left: 22px; }
+    a { color: var(--accent); }
+    .meta { color: var(--muted); font-size: .9em; margin-bottom: 24px; }
+    .ozet { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 12px; padding: 14px 16px; }
+    .ozet ul { margin: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Ramazan Defteri: İmsakiye<br>Gizlilik Politikası</h1>
+  <p class="meta">Son güncelleme: 2 Aralık 2026 · Geliştirici: CotyoraGames</p>
+
+  <div class="ozet">
+    <ul>
+      <li>Hesap açmanız gerekmez; e-posta ya da telefon numaranız istenmez.</li>
+      <li>Konumunuz yalnızca telefonunuzda kullanılır, hiçbir sunucuya gönderilmez.</li>
+      <li>Sizi uygulamalar ve siteler arasında takip etmeyiz; reklamlar kişiselleştirilmez.</li>
+      <li>Oruç, kaza, kişisel hatim ve tesbih kayıtlarınız cihazınızda kalır.</li>
+    </ul>
+  </div>
+
+  <h2>Konum</h2>
+  <p>Konum izni verirseniz, konumunuz yalnızca telefonunuzda size en yakın ilçeyi bulmak için kullanılır. Konumunuz hiçbir sunucuya gönderilmez ve saklanmaz. İzin vermeden ilçenizi listeden de seçebilirsiniz.</p>
+
+  <h2>Namaz vakitleri</h2>
+  <p>Vakitler, seçtiğiniz ilçenin numarasıyla GitHub Pages üzerindeki veri dosyamızdan indirilir. Bu dosyaya ulaşılamazsa yedek olarak AlAdhan servisinden alınır. AlAdhan'a ilçenin uygulamada kayıtlı merkez koordinatı gönderilir, sizin konumunuz değil. Her internet isteğinde olduğu gibi bu servisler cihazınızın IP adresini görür.</p>
+
+  <h2>Grup hatmi</h2>
+  <p>Grup hatmi özelliği Google Firebase üzerinde çalışır. Kullanmak için anonim bir Firebase girişi yapılır; e-posta, telefon numarası ya da şifre istenmez. Grup hatmini kullandığınızda şu bilgiler Firebase Firestore'da saklanır:</p>
+  <ul>
+    <li>grubun adı, varsa hedef tarihi ve davet kodu;</li>
+    <li>grupta görünmesini istediğiniz ad ve anonim kullanıcı kimliğiniz;</li>
+    <li>hangi cüzü aldığınız, ne zaman aldığınız ve okuyup okumadığınız.</li>
+  </ul>
+  <p>Bu bilgileri aynı gruptaki diğer üyeler görür. Veriler Google sunucularında saklanır; bu sunucular Türkiye dışında olabilir. Grup hatmini hiç kullanmazsanız bu bilgilerin hiçbiri oluşmaz.</p>
+
+  <h2>Çökme raporları</h2>
+  <p>Uygulama çöktüğünde, hatayı bulup düzeltebilmek için Firebase Crashlytics'e bir rapor gönderilir. Raporda cihaz modeli, iOS sürümü ve çökme anındaki teknik durum bulunur. Bu raporlar kimliğinizle ilişkilendirilmez. Kullanım istatistiği toplamayız; Firebase Analytics kullanılmaz.</p>
+
+  <h2>Reklamlar</h2>
+  <p>Ücretsiz sürümde Google AdMob ile banner reklam gösterilir. Reklamlar yalnızca kişiselleştirilmemiş olarak istenir: takip izni (ATT) istenmez ve reklam kimliğiniz (IDFA) kullanılmaz. Google reklamı gösterebilmek ve reklam hizmetini ölçüp geliştirmek için şunları işler: cihaz bilgileri ve uygulamaya özel bir cihaz tanımlayıcısı, IP adresinden çıkarılan yaklaşık konum, gösterilen reklamlar ve reklamlarla etkileşim (dokunma gibi), reklam kütüphanesinin çökme ve performans verileri. Reklamsız paketi ya da Premium'u aldıysanız reklam kütüphanesi hiç çalıştırılmaz. Ayrıntılar için <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>'na bakabilirsiniz.</p>
+
+  <h2>Satın almalar</h2>
+  <p>Premium ve Reklamsız satın almaları Apple üzerinden yapılır. Ödeme bilgilerinizi görmeyiz; uygulama yalnızca Apple'dan hangi ürüne sahip olduğunuz bilgisini alır.</p>
+
+  <h2>Cihazınızda kalan veriler</h2>
+  <p>Bildirim ayarlarınız, oruç ve kaza kayıtlarınız, kişisel hatminiz ve tesbih sayılarınız yalnızca cihazınızda (uygulama ve widget'ların ortak alanında) tutulur. Eşlediğiniz Apple Watch'a yalnızca seçili ilçeniz, tesbih sayınız ve Premium durumunuz aktarılır. Bu veriler bize gönderilmez.</p>
+
+  <h2>Veri silme ve iletişim</h2>
+  <p>Grup hatmi verilerinizin silinmesini istiyorsanız ya da gizlilikle ilgili bir sorunuz varsa <a href="mailto:cotyoragames@gmail.com">cotyoragames@gmail.com</a> adresine yazabilirsiniz; makul bir süre içinde yanıt veririz. Uygulamayı silmek oruç, kaza, kişisel hatim ve tesbih kayıtlarınızı da siler. Grup hatmi için oluşturulan anonim kimlik ise iOS anahtar zincirinde kalabilir; uygulamayı yeniden kurduğunuzda aynı gruplara aynı adla dönersiniz. Grup verilerinizin silinmesi için bize yazmanız gerekir.</p>
+
+  <h2>Üçüncü taraf hizmetler</h2>
+  <ul>
+    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> (grup hatmi, çökme raporları)</li>
+    <li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a> (reklamlar)</li>
+  </ul>
+
+  <h2>Çocuklar</h2>
+  <p>Uygulama 13 yaşından küçük çocuklara yönelik değildir ve bu yaştaki çocuklardan bilerek kişisel bilgi toplamaz. Böyle bir bilginin paylaşıldığını fark ederseniz bize yazın; hemen sileriz.</p>
+
+  <h2>Değişiklikler</h2>
+  <p>Bu politika zaman zaman güncellenebilir. Değişiklikler bu sayfada yayımlanır ve yukarıdaki tarih güncellenir.</p>
+</main>
+</body>
+</html>
